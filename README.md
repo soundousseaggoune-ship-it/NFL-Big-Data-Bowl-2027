@@ -1,73 +1,58 @@
-# 🏈 NFL Big Data Bowl 2027
-### Discovering Hidden Athletic Potential Using NFL Combine Tracking Data
+# NFL Big Data Bowl 2027
+## Combine → NFL Translation Engine
 
-## 📌 Project Overview
+This project investigates whether 10 Hz NFL Combine tracking data reveals movement characteristics associated with regular-season NFL performance, and whether those features add information beyond conventional Combine measurements.
 
-This project explores NFL player tracking data to investigate athletic performance, movement patterns, and hidden player potential.
+### Research Questions
 
-The main goal is to explore how data analysis and machine learning can help identify athletes whose performance potential may not be fully reflected by traditional evaluation methods.
+- Can tracking data reveal movement traits not captured by standard testing metrics?
+- Does the Cut Efficiency Index (CEI) relate to NFL performance?
+- Do tracking-derived features add information beyond conventional Combine metrics?
+- Do these relationships differ across position groups?
 
-## 🎯 Research Objectives
+### Current Analysis Scope
 
-- Explore player movement and tracking data.
-- Identify meaningful performance patterns.
-- Investigate relevant athletic features.
-- Develop data-driven approaches to player evaluation.
-- Explore machine learning methods for discovering hidden potential.
+- 510 prospects
+- 6,310 Combine tracking attempts
+- 215 detected directional-change events
+- Five position groups across three draft classes
 
-## ⚙️ Project Workflow
+### Methodology
 
-1. Data Discovery and Exploration
-2. Data Validation and Preprocessing
-3. Feature Engineering
-4. Exploratory Data Analysis
-5. Machine Learning Experiments
-6. Model Evaluation and Interpretation
+The pipeline includes data auditing, 10 Hz regularization, attempt-level feature extraction, player-level aggregation, CEI engineering, Spearman and partial correlation, Ridge regression, permutation testing, and Benjamini–Hochberg correction.
 
-## 🛠️ Tools & Technologies
+See [Methodology](docs/methodology.md).
 
-- Python
-- Kaggle Notebooks
-- Pandas
-- NumPy
-- Machine Learning
+### Selected Results
 
-## 📂 Repository Structure
+- Ridge-model changes in Spearman correlation: WR/TE/DB +0.018, DL −0.031, OL −0.048.
+- One of eight statistical tests passed Benjamini–Hochberg correction at a 10% false discovery rate.
+- 40-yard reconstruction: correlation 0.912, MAE 0.321 seconds, bias +0.319 seconds.
+
+These findings are exploratory and require cautious interpretation. See [Results](docs/results.md) and [Limitations](docs/limitations.md).
+
+### Repository Structure
 
 ```text
 NFL-Big-Data-Bowl-2027/
-│
 ├── README.md
 ├── PLAYBOOK.md
-└── notebook863d1b50a1.ipynb
+├── requirements.txt
+├── bd2027_pipeline.ipynb
+└── docs/
+    ├── methodology.md
+    ├── results.md
+    └── limitations.md
 ```
 
-## 📊 Current Progress
+### Getting Started
 
-- [x] GitHub repository created
-- [x] Main notebook uploaded
-- [x] Project documentation created
-- [ ] Complete exploratory data analysis
-- [ ] Finalize feature engineering
-- [ ] Evaluate machine learning models
-- [ ] Document final findings
+Install dependencies with `pip install -r requirements.txt`, then open `bd2027_pipeline.ipynb` in Jupyter or Kaggle.
 
-## 📓 Main Notebook
+Obtain competition data from its official source; it is not included in this repository.
 
-See the main analysis notebook:
+The original notebook is preserved as uploaded. The documentation summarizes its current outputs and does not claim an independent clean-environment rerun.
 
-`notebook863d1b50a1.ipynb`
+### Project Status
 
-## ⚠️ Data Availability
-
-Competition data is not included in this repository. Access and usage are subject to the competition's official rules.
-
-## 🚀 Project Status
-
-**In Progress**
-
-This project is being developed as part of my data science and machine learning learning journey.
-
----
-
-*Built with Python, curiosity, and a passion for data science.*
+**Research and documentation in progress.**
