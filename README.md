@@ -1,2 +1,2 @@
 # NFL-Big-Data-Bowl-2027
-Discovering Hidden Athletic Potential Using NFL Combine Tracking Data
+NFL tracking data analysis and machine learning project for Big Data Bowl 2027.
